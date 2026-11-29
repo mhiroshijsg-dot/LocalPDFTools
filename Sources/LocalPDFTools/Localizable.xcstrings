@@ -6083,6 +6083,66 @@
           }
         }
       }
+    },
+    "元の PDF（%@）に、中の部品の数の書き違いという軽い傷がありました。スキャナーで作った PDF によくあるもので、qpdf が直して読みました。" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The original PDF (%@) had a minor flaw: the number of objects inside it was recorded wrong. This is common in PDFs made by scanners, and qpdf fixed it while reading."
+          }
+        }
+      }
+    },
+    "保存した %@ を qpdf で検査し、問題は見つかりませんでした。" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "qpdf checked the saved %@ and found no problems."
+          }
+        }
+      }
+    },
+    "保存した %@ を qpdf で検査したところ、警告かエラーが出ました。開いて中身を確かめてください。" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "qpdf checked the saved %@ and reported warnings or errors. Open it and check its contents."
+          }
+        }
+      }
+    },
+    "「qpdf の警告」や「軽い傷がありました」と出た" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I saw “qpdf warning” or “had a minor flaw”"
+          }
+        }
+      }
+    },
+    "スキャナーなどで作った PDF には、中の書き方に小さな誤りがあることがあります。PDF の処理に使っている qpdf は、読むときにそれを直して保存します。そのとき、元の PDF に傷があったことを知らせ、保存したファイルを qpdf で検査した結果も出します。" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PDFs made by scanners and similar software sometimes contain small mistakes in how they are written. qpdf, which processes the PDFs, fixes them while reading and then saves. When that happens, the app tells you the original PDF had a flaw and also shows the result of checking the saved file with qpdf."
+          }
+        }
+      }
+    },
+    "「問題は見つかりませんでした」と出たら、保存したファイルはそのまま使えます。「警告かエラーが出ました」と出たら、保存したファイルを開いて、ページや文字が欠けていないか確かめてください。" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If it says “found no problems,” you can use the saved file as is. If it says “reported warnings or errors,” open the saved file and make sure no pages or text are missing."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

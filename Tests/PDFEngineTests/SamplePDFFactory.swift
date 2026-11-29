@@ -26,6 +26,27 @@ struct SamplePDFFactory {
         return url
     }
 
+    /// 目録の「部品の数」（trailer の /Size）を 1 つ少なく書いた PDF を作る。スキャナーが作る PDF によくある軽い傷で、
+    /// qpdf は "reported number of objects … is not one plus the highest object number" と警告しつつ読める（終了コード 3）。
+    /// 数字の桁が減った分は空白で埋め、目録の位置（バイト数）を変えない。
+    func makeWithWrongObjectCount(name: String, source: URL) throws -> URL {
+        let data = try Data(contentsOf: source)
+        guard var text = String(data: data, encoding: .isoLatin1),
+              let match = text.range(of: #"/Size \d+"#, options: [.regularExpression, .backwards]),
+              let size = Int(text[match].dropFirst("/Size ".count)) else {
+            throw SampleError("trailer の /Size が見つかりません: \(source.lastPathComponent)")
+        }
+        let original = String(text[match])
+        let replaced = "/Size \(size - 1)"
+        text.replaceSubrange(match, with: replaced.padding(toLength: original.count, withPad: " ", startingAt: 0))
+        guard let bytes = text.data(using: .isoLatin1) else {
+            throw SampleError("書き戻せません: \(name)")
+        }
+        let url = directory.appendingPathComponent(name)
+        try bytes.write(to: url)
+        return url
+    }
+
     /// しおり付きの PDF を作る。
     /// MEMO(2026-11-25・by claude): PDFKit で outlineRoot を付けて保存すると、macOS 27 ではしおりが落ちた。
     /// そこで最小の PDF を文字で書き、qpdf に目録（xref）を作り直させる。

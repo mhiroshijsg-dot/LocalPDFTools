@@ -31,6 +31,7 @@ public struct PDFPipeline {
         }
 
         var compressionResult: CompressionResult?
+        var outputPassedCheck: Bool?
         let outcome = try await writer.write(to: destination, inputs: files.map(\.url)) { temporary in
             let directory = temporary.deletingLastPathComponent()
             var stepNumber = 0
@@ -107,9 +108,12 @@ public struct PDFPipeline {
                     throw EngineError.stillEncrypted(path: destination.path)
                 }
             }
+            if !warnings.isEmpty {
+                outputPassedCheck = try? await QPDFOutputCheck(runner: runner).isClean(temporary)
+            }
             return warnings
         }
-        return outcome.with(compression: compressionResult)
+        return outcome.with(compression: compressionResult, outputPassedCheck: outputPassedCheck)
     }
 
     /// 1 ファイルの暗号化を外す。パスワードが要るときだけ聞き、違っていたら聞き直す

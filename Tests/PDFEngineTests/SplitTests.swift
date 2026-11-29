@@ -105,6 +105,17 @@ struct SplitTests {
         #expect(every.pieces.map(\.pages) == [1...2, 3...4, 5...5])
     }
 
+    @Test("元に軽い傷があって qpdf が警告しても、分けたファイルをすべて検査して問題が無ければ「検査を通った」と分かる")
+    func warningsWithCleanPieces() async throws {
+        let scanned = try workspace.factory.makeWithWrongObjectCount(name: "スキャン.pdf", source: fivePages)
+        let outcome = try await pipeline.runSplit(
+            PipelineFile(url: scanned, encryption: .notEncrypted, rotation: RotationPlan(pageCount: 5)),
+            steps: [.split], split: .everyPages(2), baseName: "スキャン", folderName: "スキャン_split",
+            in: parent, askPassword: neverAsked)
+        #expect(outcome.warnings.contains { $0.contains("reported number of objects") })
+        #expect(outcome.outputPassedCheck == true)
+    }
+
     @Test("書いた順に作る・重なる範囲や同じ範囲もそのまま（同じ名前には _2 を付ける）")
     func writtenOrder() async throws {
         let outcome = try await pipeline.runSplit(

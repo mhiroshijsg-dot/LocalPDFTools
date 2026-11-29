@@ -72,6 +72,17 @@ struct EncryptionTests {
         }
     }
 
+    @Test("qpdf が警告付きで読める PDF（スキャナーによくある部品の数の書き違い）は「暗号化なし」と読める")
+    func readableWithWarnings() async throws {
+        let scanned = try workspace.factory.makeWithWrongObjectCount(name: "スキャン.pdf", source: workspace.fileA)
+        // 前提: qpdf はこのファイルを警告付きの成功（終了コード 3）で読む
+        let probe = try await workspace.qpdf.run(["--check", scanned.path])
+        #expect(probe.hasWarnings)
+        #expect(probe.standardError.contains("reported number of objects"))
+        let report = try await inspector.inspect(scanned)
+        #expect(report.status == .notEncrypted)
+    }
+
     // MARK: 解除
 
     @Test("ETS 型の制限を外せる: 出力は暗号化なし・ページ数は同じ・入力は 1 バイトも変わらない")

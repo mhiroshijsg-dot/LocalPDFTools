@@ -22,6 +22,7 @@ extension PDFPipeline {
         var pieces: [SplitPiece] = []
         var warnings: [String] = []
         var compressionResult: CompressionResult?
+        var outputPassedCheck: Bool?
         let folder = try await FolderOutputWriter().write(folderName: folderName, in: parent) { folder, scratch in
             var stepNumber = 0
             func nextFile() -> URL {
@@ -98,13 +99,16 @@ extension PDFPipeline {
                 }
                 pieces.append(SplitPiece(url: destination, pages: range, bytes: FileSize.of(destination) ?? 0))
             }
+            if !warnings.isEmpty {
+                outputPassedCheck = try? await QPDFOutputCheck(runner: runner).areClean(pieces.map(\.url))
+            }
         }
         // フォルダごと移したので、中のファイルの場所を移した先に直す
         let moved = pieces.map {
             SplitPiece(url: folder.appendingPathComponent($0.url.lastPathComponent), pages: $0.pages, bytes: $0.bytes)
         }
         return SplitOutcome(folder: folder, pieces: moved, inputBytes: FileSize.of(file.url) ?? 0,
-                            warnings: warnings, compression: compressionResult)
+                            warnings: warnings, compression: compressionResult, outputPassedCheck: outputPassedCheck)
     }
 
     /// 同じ範囲を 2 回書いたときなど、名前が重なったら _2・_3 を付ける

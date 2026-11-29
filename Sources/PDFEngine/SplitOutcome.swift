@@ -12,6 +12,8 @@ public struct SplitOutcome: Sendable {
     public let warnings: [String]
     /// 圧縮もしたときだけ: 全ファイルを合わせた数
     public let compression: CompressionResult?
+    /// 警告があったときだけ: 分けたファイルがすべて `qpdf --check` で警告もエラーも無かったか（nil は調べていない）
+    public let outputPassedCheck: Bool?
 
     public var totalBytes: Int64 { pieces.reduce(0) { $0 + $1.bytes } }
     /// 一番大きいファイル（提出先の上限は 1 ファイルごとに効くので、合計とは別に見せる）

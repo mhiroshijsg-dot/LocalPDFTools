@@ -25,7 +25,10 @@ public struct PDFEncryptionInspector {
         if output.isInvalidPassword {
             throw EngineError.wrongPassword(path: url.path)
         }
-        guard output.exitCode == 0,
+        // 警告付きの成功（終了コード 3）も読めたとみなす。スキャナーが作る PDF には、部品の数の書き違い
+        // （"reported number of objects … is not one plus the highest object number"）のような軽い傷がよくあり、
+        // qpdf は直して読めるのに、0 だけを成功とすると「PDF として読めません」になっていた。
+        guard output.succeeded,
               let json = try? JSONDecoder().decode(QPDFEncryptionJSON.self, from: Data(output.standardOutput.utf8)) else {
             throw EngineError.unreadablePDF(path: url.path)
         }

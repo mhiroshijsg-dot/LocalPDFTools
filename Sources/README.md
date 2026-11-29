@@ -184,6 +184,7 @@ Views/Help/HelpWindowView.swift  左に項目の一覧（Models/Help/HelpTopicGr
 | `ThumbnailCache.swift` | 縮小表示を作って覚えておく（同じページを何度も描かない） |
 | `OutputName.swift` | 保存名に `.pdf` を付ける・文字数を数える・上限を超えたかを判定する |
 | `UserMessage.swift` | 画面に出すお知らせ 1 件（エラー・警告・お知らせの区別と文） |
+| `QPDFWarningMessages.swift` | qpdf の警告の行をお知らせにする。保存したファイルが `qpdf --check` を通ったときだけ、よく知られた軽い傷（部品の数の書き違い）をやさしい言葉に言い換え、「resulting file may have some problems」の行を省く |
 
 ### Services/（Mac の機能を呼ぶ部品）
 
@@ -202,6 +203,7 @@ Views/Help/HelpWindowView.swift  左に項目の一覧（Models/Help/HelpTopicGr
 | `EngineBundle.swift` | エンジンの文の訳を引く場所（`String(localized: "…", bundle: .engine)`） |
 | `ListText.swift` | 語を並べる区切り（日本語「、」「・」・英語「, 」）と箇条書きの頭 |
 | `QPDFRunner.swift` | qpdf のコマンドを呼ぶ。.app の中（Xcode の ⌘R も含む）では同梱の qpdf、テストでは Homebrew の qpdf を使う。qpdf が落ちたときは終了コードとして返さずエラーにする |
+| `QPDFOutputCheck.swift` | 保存した PDF を `qpdf --check` で検査する（qpdf が警告を出したときだけ使う） |
 | `QPDFPassword.swift` | qpdf にパスワードを渡す方法。引数ではなく標準入力で渡す（引数は他のプログラムから見えるため） |
 | `PDFPipeline.swift` | 解除 → 回転 → 結合 → 圧縮 を指定の順に続けて行い、最後の 1 つだけ保存先へ置く。パスワードは要る時点で聞き（違えば聞き直す）、そのまま qpdf に渡す。結合の後に回すときは通しのページ番号に直す |
 | `PipelineStep.swift` | 続けて行える操作（解除・回転・結合・分割・圧縮） |
@@ -271,7 +273,7 @@ Views/Help/HelpWindowView.swift  左に項目の一覧（Models/Help/HelpTopicGr
 | `QPDFEncryptionJSON.swift` | qpdf の JSON の読み取り（使う部分だけ） |
 | `PDFInspector.swift` | PDF を開いてページ数・大きさ・暗号化・しおりの有無を読む（中身は変えない） |
 | `PDFFileInfo.swift` | `PDFInspector` が読んだ情報 1 ファイル分 |
-| `OperationOutcome.swift` | 保存の結果（保存先・元と新の大きさ・qpdf の警告） |
+| `OperationOutcome.swift` | 保存の結果（保存先・元と新の大きさ・qpdf の警告・警告があったときは出力の検査の結果） |
 | `FileSize.swift` | ファイルの大きさの取得と「4.9 MB」のような表示 |
 | `EngineError.swift` | エラーの種類と、画面に出す日本語の説明文 |
 

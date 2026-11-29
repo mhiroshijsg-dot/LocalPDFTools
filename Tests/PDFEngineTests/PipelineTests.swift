@@ -128,6 +128,26 @@ struct PipelineTests {
         }
         #expect(!FileManager.default.fileExists(atPath: out.path))
     }
+
+    @Test("元に軽い傷があって qpdf が警告しても、保存したファイルを検査して問題が無ければ「検査を通った」と分かる")
+    func warningsWithCleanOutput() async throws {
+        let scanned = try workspace.factory.makeWithWrongObjectCount(name: "スキャン.pdf", source: workspace.fileA)
+        let files = [PipelineFile(url: scanned, encryption: .notEncrypted, rotation: secondPageRight(pageCount: 2))]
+        let out = workspace.url("回した.pdf")
+        let outcome = try await pipeline.run(files, steps: [.rotate], to: out) { _, _ in nil }
+        #expect(outcome.warnings.contains { $0.contains("reported number of objects") })
+        #expect(outcome.outputPassedCheck == true)
+        let check = try await workspace.qpdf.run(["--check", out.path])
+        #expect(check.exitCode == 0)
+    }
+
+    @Test("警告が無ければ、出力の検査はしない")
+    func noWarningsNoCheck() async throws {
+        let files = [PipelineFile(url: workspace.fileA, encryption: .notEncrypted, rotation: secondPageRight(pageCount: 2))]
+        let outcome = try await pipeline.run(files, steps: [.rotate], to: workspace.url("回した.pdf")) { _, _ in nil }
+        #expect(outcome.warnings.isEmpty)
+        #expect(outcome.outputPassedCheck == nil)
+    }
 }
 
 /// パスワードを聞かれた記録と、順に返す答え

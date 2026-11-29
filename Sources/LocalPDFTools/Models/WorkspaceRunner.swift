@@ -119,7 +119,9 @@ struct WorkspaceRunner {
                                                           folderName: single ? folderName : SuggestedName.splitFolder(file.url),
                                                           in: parent, askPassword: PasswordPrompt.ask)
                 workspace.splitOutcomes.append(outcome)
-                workspace.messages += outcome.warnings.map { .warning(String(localized: "qpdf の警告: \($0)")) }
+                workspace.messages += QPDFWarningMessages(warnings: outcome.warnings,
+                                                          outputPassedCheck: outcome.outputPassedCheck,
+                                                          savedName: String(localized: "\(outcome.folder.lastPathComponent) の PDF")).messages
                 if let compression = outcome.compression {
                     noteCompression(compression, name: String(localized: "\(outcome.folder.lastPathComponent) の PDF"))
                 }
@@ -136,7 +138,9 @@ struct WorkspaceRunner {
 
     private func record(_ outcome: OperationOutcome) {
         workspace.outcomes.append(outcome)
-        workspace.messages += outcome.warnings.map { .warning(String(localized: "qpdf の警告: \($0)")) }
+        workspace.messages += QPDFWarningMessages(warnings: outcome.warnings,
+                                                  outputPassedCheck: outcome.outputPassedCheck,
+                                                  savedName: outcome.destination.lastPathComponent).messages
         guard let compression = outcome.compression else { return }
         let name = outcome.destination.lastPathComponent
         noteCompression(compression, name: name)
