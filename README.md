@@ -7,7 +7,7 @@ PDF の**結合・分割・回転・暗号化の解除・圧縮・文字の抽�
 
 ---
 
-## できること（バージョン 1.1.1）
+## できること（バージョン 1.1.2）
 
 1 つの窓に PDF を入れて、やりたい操作のスイッチをオンにし、「実行して保存…」を押すだけです。いくつかの操作を続けて行えます（例：解除 → 回転 → 結合 → 圧縮）。
 
@@ -33,7 +33,7 @@ PDF の**結合・分割・回転・暗号化の解除・圧縮・文字の抽�
 
 ## インストール
 
-1. [Releases のページ](https://github.com/mhiroshijsg-dot/LocalPDFTools/releases/latest)から `LocalPDFTools-1.1.1.zip` をダウンロードします。
+1. [Releases のページ](https://github.com/mhiroshijsg-dot/LocalPDFTools/releases/latest)から `LocalPDFTools-1.1.2.zip` をダウンロードします。
 2. ダウンロードした zip をダブルクリックして展開します。
 3. できた `LocalPDFTools` を「アプリケーション」フォルダに移します。
 
