@@ -38,7 +38,7 @@ struct QPDFWarningMessages {
                 result.append(.warning(String(localized: "qpdf の警告: \(line)")))
             }
         }
-        result.append(.note(String(localized: "保存した \(savedName) を qpdf で検査し、問題は見つかりませんでした。")))
+        result.append(.success(String(localized: "保存した \(savedName) を qpdf で検査し、問題は見つかりませんでした。")))
         return result
     }
 

@@ -37,7 +37,7 @@ struct WorkspaceRunner {
         }
         guard !workspace.outcomes.isEmpty || !workspace.splitOutcomes.isEmpty else { return }
         if steps.contains(.decrypt) && !unlocking.isEmpty {
-            workspace.messages.append(.note(String(localized: "保護を外した PDF が暗号化されていないことを確かめてから保存しました。")))
+            workspace.messages.append(.success(String(localized: "保護を外した PDF が暗号化されていないことを確かめてから保存しました。")))
         }
         // 解除も結合も分割もしないとき、回転・圧縮は暗号化を保ったまま書き出す（勝手に外さない）
         if !steps.contains(.decrypt) && !steps.contains(.merge) && !steps.contains(.split)
@@ -144,7 +144,8 @@ struct WorkspaceRunner {
         guard let compression = outcome.compression else { return }
         let name = outcome.destination.lastPathComponent
         noteCompression(compression, name: name)
-        // 計画 §4.2: 元より大きくなったら赤字で知らせる（元のファイルを黙って使ったりはしない）
+        // 計画 §4.2: 元より大きくなったら知らせる（元のファイルを黙って使ったりはしない）。
+        // 保存はできたので失敗の赤ではなく、確かめてほしいことの黄（2026-12-11 村田さんの指示）
         if outcome.outputBytes > outcome.inputBytes {
             workspace.messages.append(.warning(String(localized: "\(name) は元より大きくなりました（元 \(FileSize.text(outcome.inputBytes)) → 新 \(FileSize.text(outcome.outputBytes))）。元のファイルを使うことも考えてください。")))
         }
